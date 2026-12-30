@@ -1,0 +1,80 @@
+:root{background:#090907;color-scheme:dark;color:#eee4c8;--paper:#f4e6c6;--gold:#ffc767;--red:#d66031;font:600 16px/1.4 "PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;user-select:none}
+button,input,select{font:inherit;color:inherit;border:0}
+button{cursor:pointer;min-height:42px;min-width:0;padding:.38em 1.05em .46em;background:transparent url(menu/button.png) center/100% 100% no-repeat;text-shadow:0 2px 3px #000;letter-spacing:.045em}
+button:hover:enabled,button:focus-visible,button[aria-pressed=true]{filter:brightness(1.24);color:var(--gold)}
+button:active:enabled{translate:0 2px}
+button:disabled{cursor:default;opacity:.56}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.action{color:var(--gold);font-weight:900}
+#home,#notice,#kit,#soloHold{position:fixed;inset:0;display:grid;place-items:center;isolation:isolate}
+#home{overflow:auto;padding:36px 0;background:#261e0e url(menu/c3-scene.jpg) center/cover no-repeat}
+body[data-game=x] #home{background-image:url(menu/x-scene.jpg)}
+#home:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0a029e,#1915072e 55%,#0b090410),url(menu/c3-cast.png) 25% center/cover no-repeat;z-index:-1}
+body[data-game=x] #home:before{background-image:linear-gradient(#15110d40,#15110d65),url(menu/x-cast.png);background-size:100% 100%,auto 108%;background-position:center}
+#homeBack{position:fixed;left:4.6rem;top:1rem;color:#fff4db;text-shadow:1px 1px 4px #170b00;text-decoration:none;padding:7px 11px;background:#100f0c85}
+article,#notice>div,#soloHold section,dialog{width:min(93vw,480px);padding:28px clamp(18px,3vw,37px);background:linear-gradient(120deg,#252816a6,#191409c9),url(menu/wood.jpg) center/cover;box-shadow:0 7px 30px #090800d9,inset 0 0 10px #0a0908;outline:1px solid #ae966680;border:2px solid #272319;text-align:center;animation:in .32s ease-out}
+#logo{display:block;width:min(300px,95%);height:min(153px,22vh);object-fit:contain;margin:0 auto 15px;filter:drop-shadow(0 3px 3px #0008)}
+#home section,footer{display:flex;gap:13px;justify-content:center;margin:14px auto}
+footer button,label,#saved,#join input{flex:1;width:100%}
+#home label{display:block;font-size:14px;color:#d8c8a2;letter-spacing:.08em;text-align:left}
+input:not([type=checkbox]),select,#copy{display:block;background:#17190f;color:#fff2cb;border:1px solid #807751;padding:.55em .7em;width:100%;border-radius:0;margin-top:5px;height:44px}
+input:not([type=checkbox]),#copy{font:800 19px/1.2 monospace;text-align:center;letter-spacing:.1em;text-transform:uppercase}
+#copy{color:var(--gold)}
+#saved{margin:0 auto;max-width:300px;font-size:14px}
+#saveNote,#state,#saveResult,#kitStatus{font-size:14px;margin:10px auto;color:#e2cd95}
+#state:empty,#saveResult:empty,#cue:empty{display:none}
+#home footer{margin-bottom:0}
+#field{position:absolute;inset:0;margin:auto;width:min(100vw,100vh * var(--ratio));height:min(100vh,100vw / var(--ratio));aspect-ratio:var(--ratio);cursor:none;overflow:hidden;container-type:size;touch-action:none}
+#surface,game-surface,#surface canvas{display:block;width:100%;height:100%}
+#surface canvas{background:#16140f}
+#pointer{position:absolute;pointer-events:none;left:70%;top:42%;width:2.55cqw;aspect-ratio:1;translate:-50% -50%;border:.2cqw solid #ffc85b;border-radius:50%;filter:drop-shadow(1px 1px 1px #000)}
+#pointer:before,#pointer:after{content:"";position:absolute;top:50%;left:50%;translate:-50% -50%;width:145%;height:.15cqw;background:#ffe7ab}
+#pointer:after{width:.15cqw;height:145%}
+.solo #field{cursor:default}.solo #pointer{display:none}
+#dualTitle{position:absolute;left:51.3%;width:34%;height:11.7%;min-height:0;top:66%;padding:0;font:950 3.65cqw/1 Impact,"PingFang SC","Microsoft YaHei",sans-serif;color:#ed8b35;letter-spacing:.04em;filter:drop-shadow(.34cqw .4cqw .32cqw #070300)}
+body[data-game=x] #dualTitle{left:66.3%;width:30.4%;height:13.7%;top:59.96%;font-size:3.23cqw;color:#cdd7b1;background-image:url(menu/x-button.png);padding-right:1.6cqw}
+#dualTitle:hover:enabled,#dualTitle:focus-visible{filter:brightness(1.35) drop-shadow(1px 3px 3px #130e06)}
+#options,#soloBack{position:fixed;z-index:7;left:12px;top:13px;min-height:0;width:37px;height:36px;padding:0;border-radius:5px;color:#e0dcbc;font-size:24px;background:#1f211c90;box-shadow:0 1px 3px #1116;opacity:.55}
+#options:hover,#soloBack:hover{opacity:1}
+#soloBack{font-size:17px}
+#soloSave{position:fixed;inset:auto 0 8%;text-align:center;text-shadow:0 1px 3px #000}
+#kit,#notice,#soloHold{z-index:5;background:#120e06a1;overflow:auto;padding:10px}
+#notice>div{width:min(510px,91vw);max-height:95vh;overflow:auto}
+#notice[data-result=loading]{background:#17170f}
+#notice[data-result=loading]>div{outline:none;background:none;border:0;box-shadow:none}
+#notice[data-result=loading] #exit{display:none}
+#headline,#soloTitle{font:900 clamp(24px,3.2vw,34px)/1.22 "Songti SC","SimSun",serif;letter-spacing:.05em;color:var(--paper);text-shadow:0 2px 2px #160b00;margin:0 0 .5em}
+#notice[data-result=win] #headline{color:var(--gold)}
+#notice[data-result=loss] #headline{color:#ef9575}
+#notice button,#soloHold button{width:clamp(140px,45%,220px);margin:4px 2px;font-size:15px}
+#detail{margin:.55em auto;color:#d5c6a1;font-weight:500}
+#summary{margin:12px auto 9px;padding:10px 0;font-variant-numeric:tabular-nums;border-block:1px solid #a993547a}
+#summary>div{display:flex;align-items:center;justify-content:space-between;margin:6px 6%}
+#summaryValue,#summary .rec i,.dog{color:var(--gold)}
+#summary .rec:last-child i,#localKit .dog{color:#91e7f4}
+#summary .rec{display:grid;grid-template-columns:16% 42% 42%;font-size:14px}
+#advance,#cue{margin:8px auto}
+#advance{color:#f3cb92;font-size:14px}
+#kit{overflow:hidden;background:#070705;padding:0}
+.locker{position:relative;width:min(100vw,152vh);aspect-ratio:608/400}
+body[data-game=x] .locker{width:min(100vw,131.111111vh);aspect-ratio:590/450}
+#arsenal{display:block;width:100%;height:100%;pointer-events:none}
+#kit .deploy,#kit footer,#belt,#weapons{display:contents}
+#kit #packs{position:absolute;pointer-events:none}
+#kit button{position:absolute;min-width:0;min-height:0;padding:0;color:transparent;background:none;font-size:0;line-height:0;text-shadow:none;translate:none;filter:none;pointer-events:auto}
+#kit button:focus-visible{outline-offset:-2px}
+#kit button small,#kit button canvas{display:none}
+#kit #missionName,#kit #seat,#kit #kitStatus{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap;pointer-events:none}
+
+dialog{margin:auto;padding:22px;color:var(--paper);width:min(88vw,345px)}
+dialog::backdrop{background:#130f09ab}
+dialog h2{margin:4px 0 13px}dialog button{display:block;width:96%;margin:5px auto}
+dialog details{padding:7px 0;cursor:pointer}
+.advanceSetting{font-size:14px;display:block;padding:.5em}
+#cut{position:fixed;inset:0;pointer-events:none;z-index:11;background:#070806;opacity:0}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+@media(max-height:500px){article,#notice>div{padding:14px}#logo{height:16vh}#home section,#home footer{margin:6px auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}

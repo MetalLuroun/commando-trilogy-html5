@@ -1,0 +1,1 @@
+Unofficial local compatibility adapter @VERSION@. Use only game files you are authorized to use. Generated files stay local; no original game material is distributed.

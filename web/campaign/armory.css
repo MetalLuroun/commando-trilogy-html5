@@ -1,0 +1,44 @@
+/* Keep the original 590-unit desk. The only additional marks are two
+   portraits in the unused part of the heading and a ready check. */
+#armory.online #applyKit[data-action=start]{--print:var(--a3321);--lit:var(--a3328);font-size:0}
+#armory.online #actors button{position:relative;cursor:default}
+#armory.online #actors .partner{order:2;filter:brightness(.73) saturate(.72);opacity:1}
+#armory.online #actors .one{order:0}
+#armory.online #actors .two{order:1}
+#armory.online #actors button.checked{border-color:#b2d95e;color:#e3f3ae;filter:none}
+#armory.online #actors button.checked:after{
+  content:"✓";position:absolute;left:2.55cqw;bottom:-.14cqw;
+  font:1000 2.53cqw/.93 Arial,sans-serif;color:#d4fe61;text-shadow:-1px 1px 1px #080900,1px -1px 1px #080900
+}
+#armory.online #actors button[aria-pressed=true]{border-color:#ffdf4e;color:var(--gold)}
+#armory.online #kitTip>span,#armory.online #openBook{display:none}
+#armory.online #kitTip{justify-content:flex-end;right:13.1cqw;pointer-events:none}
+#armory.online #kitTip button{pointer-events:auto}
+#armory.online #kitTip button:not(#openBook){background:#26271860;border-color:#c1b78b78}
+#armory #racks button.newGun:before{
+  left:.84745763cqw;top:.84745763cqw;width:3.559322cqw;height:3.050847cqw;
+  background-image:var(--a3305);image-rendering:pixelated
+}
+#armory #racks img,#armory #pack img{
+  position:absolute;left:calc(50% + var(--ox));top:calc(50% + var(--oy));
+  max-width:none;max-height:none;transform:none;translate:none;pointer-events:none
+}
+#armory #racks img{left:calc(5.084746cqw + var(--ox))}
+#armory #racks button.locked .stockInk{filter:grayscale(1) sepia(.45) hue-rotate(26deg) brightness(.84) drop-shadow(.17cqw .28cqw .12cqw #090a04)}
+#armory.online #applyKit[data-action=start]:after{--label:auto 72%;background-position:79% center}
+#armory.online #cancelKit:after{--label:auto 71%;background-position:44% center}
+#armory.online #pack button[aria-pressed=true][data-item="0"]:not(:hover):not(:focus-visible):before{display:none}
+#armory.online #armorySettings{opacity:.52}
+#armory.online #armorySettings:is(:hover,:focus-visible){opacity:1}
+#armory.online #missions button[aria-pressed=true]:not(.locked){opacity:1}
+#armory.online #missions button:not(.locked):disabled{opacity:.9;cursor:default}
+#armory.online #cloth[inert] #kitTip{visibility:hidden}
+#armory.online #kitWait{
+  position:absolute;left:3.4cqw;right:3.4cqw;bottom:1.3cqw;text-align:center;
+  pointer-events:none;color:#ffecaa;font:900 1.75cqw/1.3 var(--letters);text-shadow:var(--block)
+}
+#armory.online #missions button:disabled{cursor:default}
+#armory.online #racks button:disabled{opacity:1}
+#armory #racks .locked img{opacity:.77;filter:brightness(.04) blur(.095cqw) drop-shadow(.18cqw .24cqw .14cqw #090600)}
+#armory.online #racks .locked :is(strong,span){opacity:.82}
+#armory.online #racks .locked .stockInk{filter:grayscale(1) sepia(.5) hue-rotate(30deg) brightness(.82) drop-shadow(.18cqw .27cqw .14cqw #090600)}

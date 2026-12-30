@@ -1,0 +1,38 @@
+:root{color-scheme:dark;background:#100f0c;font:16px/1.25 "PingFang SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;opacity:1;animation:reveal .45s both}
+main{height:100vh;height:100dvh;display:flex;isolation:isolate;background:#120e0a;overflow:hidden}
+.game{position:relative;flex:1;display:grid;place-items:end center;min-width:0;text-decoration:none;color:#f1e4c7;isolation:isolate;overflow:hidden;outline:0;transition:flex .42s cubic-bezier(.2,.6,.22,1)}
+.art,.art:before,.game:after{position:absolute;inset:0;z-index:-2;content:"";background-repeat:no-repeat}
+.art{transform:scale(1.012);filter:saturate(.9);transition:transform .55s ease-out,filter .48s}
+.game:after{z-index:-1;box-shadow:inset 14px 0 40px #0b080854,inset -12px 0 37px #0907008a;background:linear-gradient(0deg,#100d0a 0%,#110e0bc9 12%,#14100d85 29%,transparent 60%,#1a0f0b24 90%,#130c0844)}
+.c2 .art{background:#48251a url(menu/c2-scene.jpg) no-repeat 6% 48%/cover;filter:brightness(1.28)}
+.x .art{background:#552e24 url(menu/x-scene.jpg) no-repeat 34% 0/cover}
+.x .art:before{background-image:url(menu/x-cast.png);background-size:auto 105%;background-position:92% 10%}
+.c3 .art{background:#6b4025 url(menu/c3-scene.jpg) no-repeat 39% 12%/cover}
+.c3 .art:before{background-image:url(menu/c3-cast.png);background-size:auto 109%;background-position:25% 0}
+.item{width:100%;margin-bottom:10vh;text-align:center;display:grid;justify-items:center;gap:3.6vh}
+.item img{width:88%;max-width:min(460px,48vh);height:23vh;object-fit:contain;filter:drop-shadow(1px 4px 5px #0f0d00)}
+.item span{display:grid;place-content:center;min-width:0;background:url(menu/button.png) center/100% 100% no-repeat;width:clamp(122px,min(17vw,26vh),260px);aspect-ratio:4.42;font-size:clamp(14px,min(1.55vw,2.7vh),24px);font-weight:900;letter-spacing:.12em;text-indent:.12em;text-shadow:1px 2px #080603;transition:color .15s,filter .15s}
+.game:is(:hover,:focus-visible){flex:1.28}
+.game:is(:hover,:focus-visible) .art{filter:brightness(1.12) saturate(1.12);transform:scale(1.05)}
+.c2:is(:hover,:focus-visible) .art{filter:brightness(1.48) saturate(1.1)}
+.game:is(:hover,:focus-visible) span{color:#fff4b8;filter:brightness(1.42) drop-shadow(0 0 13px #e7a54466)}
+.game:active span{transform:translateY(2px)}
+.game:focus-visible span{outline:2px solid #ecbc62;outline-offset:4px}
+body.leaving{animation:exit .26s both}
+@keyframes reveal{from{opacity:0}}
+@keyframes exit{to{opacity:0}}
+@media(max-aspect-ratio:4/5){
+ main{flex-direction:column}
+ .game{place-items:center end;min-height:0}
+ .art,.art:before{background-size:cover}
+ .c2 .art{background-position:left 27%}
+ .x .art:before{background-position:right 30%;transform:scaleX(-1)}
+ .c3 .art:before{background-position:26% 32%}
+ .game:after{background:linear-gradient(90deg,transparent 18%,#0b090635 40%,#0b0804cc 90%)}
+ .item{margin:0 2vw 0 0;width:51%;gap:1vh}
+ .item img{height:16vh}
+ .item span{width:32vw;max-width:180px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

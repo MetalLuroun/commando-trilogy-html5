@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><title>二战前线 · 双人战役</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="battle.css">
+<script type="module" src="front/room.js"></script>
+</head>
+<body>
+<div id="cut"></div>
+<main id="home" hidden><a id="homeBack" href="./">‹ 返回首页</a>
+ <article>
+  <img id="logo" alt="" draggable="false">
+  <button id="single" hidden>单人游戏</button>
+  <nav id="choose" hidden><button data-game="x" class="picked">二战前线 <b>X</b></button><button data-game="3">二战前线 <b>3</b></button></nav>
+  <section id="missions"><label>战役<select id="chapter"></select></label><label id="sceneLabel">小节<select id="scene"></select></label></section>
+  <button id="saved" hidden aria-pressed="false"></button>
+  <p id="saveNote" hidden role="status"></p>
+  <section id="join"><label>房间邀请码<input id="code" spellcheck="false" autocomplete="off" maxlength="18" placeholder="XXXX-XXXX-XXXX"></label></section>
+  <section id="invitation" hidden><label>房间邀请码<button id="copy"></button></label></section>
+  <p id="state" role="status"></p>
+  <footer><button id="scan" hidden>重试</button><button id="cancel" hidden>返回</button><button id="start" class="action" disabled>正在检查</button></footer>
+ </article>
+ <output hidden id="version"></output>
+</main>
+<div id="field" hidden><div id="surface"></div><button id="dualTitle" hidden>双人游戏</button><i id="pointer"></i></div>
+<div id="notice" hidden><div><strong id="headline"></strong><p id="detail"></p>
+<section id="summary" hidden>
+  <div><strong id="summaryName"></strong> <b id="summaryValue"></b></div>
+  <div class="rec"><i>1P</i><span id="u0"></span><span id="v0"></span></div>
+  <div class="rec"><i>2P</i><span id="u1"></span><span id="v1"></span></div>
+ </section>
+ <span id="saveResult" role="status"></span>
+<div id="advance"><span id="cue"></span><button id="stopNext" hidden>取消自动接关</button></div>
+<button id="regroup" hidden class="action">返回主页换装</button><button id="rearm" hidden>返回主页换装</button>
+<button id="resume" hidden>继续战斗</button><button id="next" class="action" hidden>进入下一节</button><button id="select" hidden>重新选关</button><button id="restart" hidden>重新开始</button><button id="exit">返回主页</button></div></div>
+<section id="kit" hidden>
+ <div class="locker">
+   <canvas id="arsenal" aria-hidden="true"></canvas>
+   <div id="belt"></div>
+   <button id="kitPrev" hidden type="button" aria-label="上一页武器" title="上一页武器"></button>
+   <button id="kitNext" hidden type="button" aria-label="下一页武器" title="下一页武器"></button>
+   <h2 id="missionName"></h2>
+   <div class="deploy"><span class="dog" id="seat"></span><div id="packs" role="group" aria-label="初始配装" hidden>
+    <button type="button" aria-pressed="true">配装 A</button><button type="button" aria-pressed="false">配装 B</button>
+   </div></div>
+   <div id="weapons" class="weapons"></div>
+   <div id="localKit" hidden><span class="dog">2P</span><div id="weapons2" class="weapons"></div></div>
+   <p role="status" id="kitStatus"></p>
+   <footer><button id="kitBack">返回主页</button><button class="action" id="confirmKit">准备就绪</button></footer>
+ </div>
+</section>
+<button id="soloBack" hidden aria-label="暂停游戏">Ⅱ</button>
+<output id="soloSave" hidden></output>
+<div id="soloHold" hidden><section><h2 id="soloTitle"></h2><button id="soloContinue">继续游戏</button><button id="soloExit">返回首页</button></section></div>
+<button id="options" hidden aria-label="设置" title="设置">⚙</button>
+<dialog id="settings"><h2>设置</h2><button id="sound">声音　开</button><button id="full">全屏</button><details id="tuning" hidden>
+ <summary>战役设置</summary>
+ <button data-rule="1" aria-pressed="false">无敌版</button>
+ <button data-rule="2" aria-pressed="false">火力强化</button>
+ <button data-rule="4" aria-pressed="false">无限弹药</button>
+ <button data-rule="8" aria-pressed="false">困难模式</button>
+ <label class="advanceSetting"><input type="checkbox" id="autoNext" checked>小节胜利后自动继续</label>
+</details><button id="pause" hidden>暂停战斗</button><button id="leave" hidden>返回主页</button><button id="back">返回</button></dialog>
+</body></html>

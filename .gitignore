@@ -1,0 +1,17 @@
+*.swf
+*.wasm
+*.c2p
+*.plan
+*.crt
+*.key
+*.pem
+*.zip
+*.tgz
+*.bin
+*.exe
+*.app/
+__pycache__/
+node_modules/
+build/
+assets.json
+.env*
